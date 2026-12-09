@@ -17,6 +17,10 @@ Optional:
             - events (optional)
         - auto_import_policy (optional, block):
             - events (optional)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
@@ -36,6 +40,11 @@ EOT
       auto_import_policy = optional(object({
         events = optional(list(string))
       }))
+    }))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
     }))
   }))
   validation {
